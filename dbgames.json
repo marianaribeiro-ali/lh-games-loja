@@ -15,18 +15,11 @@
       "preco": 250
     },
     {
-      "id": 3,
-      "produto": "Jogo 3",
-      "descricao": "Descrição do jogo 3",
-      "foto": "jogo3.PNG",
-      "preco": 180
-    },
-    {
       "id": 4,
       "produto": "Donkey Kong Country",
       "descricao": "O Melhor",
       "foto": "",
-      "preco": 280
+      "preco": 350
     }
   ]
 }
