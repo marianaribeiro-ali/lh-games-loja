@@ -1,17 +1,14 @@
-.example-spacer {
-    flex: 1 1 auto;
-  }
-
-span{
-    padding: 10px;
+#menu img {
+  height: 50px;
+  width: auto;
 }
 
-  img{
-    height: 50px;
-    width: 50px;  
-  }
+.example-spacer {
+  flex: 1 1 auto;
+}
 
-  a{
-    text-decoration: none;
-    color: white;
-  }
+#menu a {
+  color: white;
+  text-decoration: none;
+  margin: 10px;
+}

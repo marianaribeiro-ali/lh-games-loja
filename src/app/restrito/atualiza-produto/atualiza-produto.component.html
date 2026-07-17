@@ -1,0 +1,40 @@
+<main>
+
+<h1>Atualizar jogos</h1>
+
+<form>
+
+<label>Nome:</label>
+<input 
+type="text"
+name="produto"
+[(ngModel)]="produto.produto">
+
+<br><br>
+
+<label>Descrição:</label>
+<input 
+type="text"
+name="descricao"
+[(ngModel)]="produto.descricao">
+
+<br><br>
+
+<label>Preço:</label>
+<input 
+type="number"
+name="preco"
+[(ngModel)]="produto.preco">
+
+<br><br>
+
+<button
+    type="button"
+    class="btn btn-primary mb-3"
+    (click)="atualizar(produto.id)">
+    Atualizar
+</button>
+
+</form>
+
+</main>

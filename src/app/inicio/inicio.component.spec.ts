@@ -1,23 +1,34 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Component, OnInit } from '@angular/core';
+import { Produto } from '../models/produto.model';
+import { ProdutoService } from '../produto.service';
 
-import { InicioComponent } from './inicio.component';
+@Component({
+  selector: 'app-inicio',
+  templateUrl: './inicio.component.html',
+  styleUrls: ['./inicio.component.css']
+})
+export class InicioComponent implements OnInit {
 
-describe('InicioComponent', () => {
-  let component: InicioComponent;
-  let fixture: ComponentFixture<InicioComponent>;
+  public produtos: Produto[] = [];
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [ InicioComponent ]
-    })
-    .compileComponents();
+  constructor(private _produtoService: ProdutoService) {}
 
-    fixture = TestBed.createComponent(InicioComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+  ngOnInit(): void {
+    this.listarProdutos();
+  }
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+  listarProdutos(): void {
+    this._produtoService.getProdutos()
+      .subscribe(retornaProduto => {
+        this.produtos = retornaProduto.map(item => {
+          return new Produto(
+            item.id,
+            item.produto,
+            item.descricao,
+            item.foto,
+            item.preco
+          );
+        });
+      });
+  }
+}
